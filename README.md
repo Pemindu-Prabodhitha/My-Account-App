@@ -1,56 +1,43 @@
-# Welcome to your Expo app 👋
+# MyAccountApp — Practical Tutorial 04
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Course:** Mobile Application Development  
+**Department:** Department of Statistics & Computer Science, University of Kelaniya  
+**Student Number:** PS/2022/199  
 
-## Get started
+---
 
-1. Install dependencies
+## Overview
 
-   ```bash
-   npm install
-   ```
+`MyAccountApp` is a multi-screen React Native mobile application built with **Expo** and **Expo Router**. It demonstrates client-side form handling, input validation, dynamic age calculation, parameter passing between screens, and conditional stack navigation.
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## Key Features Implemented
 
-In the output, you'll find options to open the app in a
+1. **Account Registration Screen (`app/index.js`)**
+   - Captures user details (`Username`, `Email`, `Phone Number`, `Year of Birth`, `Password`, and `Confirm Password`) using React `useState` and `TextInput`.
+   - Configures appropriate input UX (`keyboardType` for email/phone/numeric inputs and `secureTextEntry` for password fields).
+   - Validates that all fields are filled, passwords match, and the entered birth year is valid using React Native `Alert`.
+   - Dynamically calculates the user's age from the current year and passes user parameters to the Review screen via `router.push()`.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+2. **Details Review & Verification Screen (`app/review.js`)**
+   - Retrieves passed route parameters using Expo Router's `useLocalSearchParams()`.
+   - Displays the submitted details alongside the calculated age (`Age: [calculated age]`).
+   - Allows returning to the Registration screen while preserving form state via `router.back()` (**Edit Info**).
+   - Enforces a conditional age gate (**Confirm & Submit**) that blocks users under 18 with a warning `Alert` and forwards eligible users to the Success screen.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+3. **Confirmation Screen (`app/success.js`)**
+   - Extracts the `userName` parameter and renders a personalized account creation confirmation message.
 
-## Get a fresh project
+---
 
-When you're ready, run:
+## Project Structure
 
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```text
+MyAccountApp/
+├── app/                  # (or src/app/)
+│   ├── index.js          # Registration screen & form validation
+│   ├── review.js         # Parameter review & under-18 conditional guard
+│   └── success.js        # Account creation confirmation screen
+├── Output_Screens/       # Screenshots of app screens and validation alerts
+└── README.md             # Project documentation
