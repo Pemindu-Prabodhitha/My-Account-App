@@ -18,7 +18,7 @@ export default function ReviewScreen() {
             <View styles={styles.card}>
                 <Text style={styles.detail}>Username: {username}</Text>
                 <Text style={styles.detail}>Email: {email}</Text>
-                <Text style={styles.detail}>Phone Number: {phoneNumber} || 'Not Provided'</Text>
+                <Text style={styles.detail}>Phone Number: {phoneNumber || 'Not Provided'}</Text>
             </View>
             <View style={styles.buttonContainer}>
                 <Button title="Edit Info" color="red" onPress={()=>router.back()} />
