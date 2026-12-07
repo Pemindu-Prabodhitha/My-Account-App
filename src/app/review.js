@@ -1,12 +1,16 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Button, StyleSheet, Text, View } from 'react-native';
+import { Alert, Button, StyleSheet, Text, View } from 'react-native';
 
 export default function ReviewScreen() {
     const router = useRouter();
 
-    const { username, email, phoneNumber } = useLocalSearchParams();
+    const { username, email, phoneNumber, age } = useLocalSearchParams();
 
     const handlconfirm = () => {
+        if (Number(age) < 18) {
+            Alert.alert('Age Restriction','You must be at least 18 years old to proceed.');
+        return;
+        }
         router.push({
             pathname: '/success',
             params: { username },
@@ -19,6 +23,7 @@ export default function ReviewScreen() {
                 <Text style={styles.detail}>Username: {username}</Text>
                 <Text style={styles.detail}>Email: {email}</Text>
                 <Text style={styles.detail}>Phone Number: {phoneNumber || 'Not Provided'}</Text>
+                <Text style={styles.detail}>Age: {age}</Text>
             </View>
             <View style={styles.buttonContainer}>
                 <Button title="Edit Info" color="red" onPress={()=>router.back()} />
